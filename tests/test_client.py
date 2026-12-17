@@ -10,7 +10,6 @@ def test_context_manager():
 
     testutil.add_response("login_response_200")
     testutil.add_response("query_response_200")
-    testutil.add_response("logout_response_200")
 
     client_args = {
         "username": testutil.username,
@@ -23,33 +22,7 @@ def test_context_manager():
         client.query("SELECT Id, Name FROM Account LIMIT 10")
 
     """
-        The above should have made 3 calls: login, query, logout
-    """
-    assert len(responses.calls) == 3
-
-
-@responses.activate
-def test_context_manager_negative():
-
-    testutil.add_response("login_response_200")
-    testutil.add_response("query_response_200")
-
-    client_args = {
-        "username": testutil.username,
-        "password": testutil.password,
-        "client_id": testutil.client_id,
-        "client_secret": testutil.client_secret,
-        "version": "37.0"}
-
-    def logout():
-        raise Exception("Monkey patchin'...")
-
-    with sfdc.client(**client_args) as client:
-        client.query("SELECT Id, Name FROM Account LIMIT 10")
-        client.logout = logout
-
-    """
-        The above should have made 2 calls: login, query
+        The above should have made 2 calls: login, query (no logout on exit)
     """
     assert len(responses.calls) == 2
 
@@ -62,7 +35,6 @@ def test_timeout_kwarg():
 
     testutil.add_response("login_response_200")
     testutil.add_response("query_response_200")
-    testutil.add_response("logout_response_200")
 
     client_args = {
         "username": testutil.username,
@@ -85,7 +57,6 @@ def test_function_kwarg_overrides_client_kwarg():
     """
     testutil.add_response("login_response_200")
     testutil.add_response("query_response_200")
-    testutil.add_response("logout_response_200")
     client_timeout = 15
     function_timeout = 30
 
@@ -119,7 +90,6 @@ def test_client_proxy_in_sobjects():
     proxy = {"https": "someproxy.net:8080"}
     testutil.add_response("login_response_200")
     testutil.add_response("insert_response_201")
-    testutil.add_response("logout_response_200")
     client_args = {
         "username": testutil.username,
         "password": testutil.password,
@@ -143,7 +113,6 @@ def test_client_kwargs__in_sobjects_at_function_level():
     proxy = {"https": "someproxy.net:8080"}
     testutil.add_response("login_response_200")
     testutil.add_response("update_response_204_v42")
-    testutil.add_response("logout_response_200")
     client_args = {
         "username": testutil.username,
         "password": testutil.password,
