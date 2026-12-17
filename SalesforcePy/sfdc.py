@@ -556,28 +556,6 @@ class LoginException(Exception):
     pass
 
 
-class Logout(commons.OAuthRequest):
-    """ Performs a request to `'/services/oauth2/revoke'`
-
-        .. versionadded:: 1.0.0
-    """
-    def __init__(self, session_id, instance_url, **kwargs):
-        """ Constructor. Calls `super`, assigns the service from the hardcoded value, and sets a `payload`
-        instance variable with a dict where key is `'token'` and value is `session_id`
-
-          :param: session_id: Session ID used to make request
-          :type: session_id: string
-          :param: instance_url: Instance URL used to make the request (eg. `'eu11.salesforce.com'`)
-          :type: instance_url: string
-          :param: **kwargs: kwargs
-          :type: **kwargs: dict
-        """
-
-        super(Logout, self).__init__(session_id, instance_url, **kwargs)
-        self.service = REVOKE_SERVICE
-        self.payload = {'token': self.session_id}
-
-
 class Query(commons.BaseRequest):
     """ Performs a request to `'/services/data/vX.XX/query/'`
 
